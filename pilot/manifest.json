@@ -1,0 +1,31 @@
+{
+  "format_version": 2,
+  "header": {
+    "description": "My First Add-On!",
+    "name": "Pilot",
+    "uuid": "7af09b9e-05c2-40be-99b6-e3702230e298",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 16, 0]
+  },
+  "modules": [
+    {
+      "description": "My First Add-On!",
+      "type": "data",
+      "uuid": "7142584c-fb01-4dbb-a427-ecd84831679e",
+      "version": [1, 0, 0]
+    },
+    {
+      "description": "Game scripts",
+      "type": "script",
+      "uuid": "9008a456-b33c-4df3-8dad-1815f9744d54",
+      "version": [1,0,0],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.1.0"
+    }
+  ]
+}
