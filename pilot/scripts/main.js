@@ -12,11 +12,19 @@ function getOrCreateObjective(name) {
   return objective;
 }
 
+function getEntityName(entity) {
+  let name = entity.nameTag;
+  if (name === undefined) {
+    name = entity.typeId.split(":")[1];
+  }
+  return name;
+}
+
 world.afterEvents.entityDie.subscribe((
   { deadEntity, damageSource }
 ) => {
   const {damagingEntity} = damageSource;
-  if (damagingEntity.typeId === "minecraft:player") {
+  if (damagingEntity != undefined && damagingEntity.typeId === "minecraft:player") {
     let message;
     const entity_type = deadEntity.typeId.split(":")[1];
     const objective_name = `${entity_type} kill counter`
@@ -36,3 +44,15 @@ world.afterEvents.entityDie.subscribe((
 
   }
 })
+
+world.afterEvents.entityHitEntity.subscribe((event => {
+  const {damagingEntity, hitEntity} = event;
+  const component = hitEntity.getComponent("is_tamed");
+  if (!component) return;
+
+  world.sendMessage(`${getEntityName(damagingEntity)} hit someone's pet ${getEntityName(hitEntity)}! This action will have consequences.`);
+  const location = damagingEntity.location;
+  location.y = 500;
+  damagingEntity.teleport(location);
+  damagingEntity.setOnFire(10);
+}))
