@@ -13,7 +13,14 @@ function getOrCreateObjective(name) {
 }
 
 function getEntityName(entity) {
-  let name = entity.nameTag;
+  let name;
+  try {
+    name = entity.nameTag;
+  }
+  catch (err) {
+
+  }
+
   if (name === undefined) {
     name = entity.typeId.split(":")[1];
   }
@@ -50,9 +57,18 @@ world.afterEvents.entityHitEntity.subscribe((event => {
   const component = hitEntity.getComponent("is_tamed");
   if (!component) return;
 
-  world.sendMessage(`${getEntityName(damagingEntity)} hit someone's pet ${getEntityName(hitEntity)}! This action will have consequences.`);
+  world.sendMessage(`${getEntityName(damagingEntity)} hit someone's pet ${getEntityName(hitEntity)}!` 
+    + `\nThis action will have consequences.`);
   const location = damagingEntity.location;
   location.y = 500;
   damagingEntity.teleport(location);
   damagingEntity.setOnFire(10);
 }))
+
+world.afterEvents.explosion.subscribe((event) => {
+  const {dimension, source} = event;
+  const location = event.getImpactedBlocks()[0].location;
+  const name = getEntityName(source);
+  world.sendMessage(`Big ${name} explosion reported at ${location.x}, ${location.y}, ${location.z}!`
+    + `\nAffected: ${dimension.getPlayers().map(p => getEntityName(p)).join(", ")}`);
+})
