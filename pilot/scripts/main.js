@@ -1,7 +1,6 @@
 import {
   world,
   system,
-  ScoreboardIdentity
 } from "@minecraft/server";
 
 function getOrCreateObjective(name) {
@@ -61,8 +60,9 @@ world.afterEvents.entityHitEntity.subscribe((event => {
     + `\nThis action will have consequences.`);
   const location = damagingEntity.location;
   location.y = 500;
-  damagingEntity.teleport(location);
-  damagingEntity.setOnFire(10);
+  // damagingEntity.teleport(location);
+  // damagingEntity.setOnFire(10);
+  damagingEntity.applyKnockback({x: 0, z: 10}, 10);
 }))
 
 world.afterEvents.explosion.subscribe((event) => {
